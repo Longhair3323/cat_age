@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>貓咪年齡計算器 🐱</title>
+    <style>
+        /* 引入可愛的圓體字型 */
+        @import url('https://fonts.googleapis.com/css2?family=Varela+Round&family=Zen+Maru+Gothic:wght@500&display=swap');
+
+        :root {
+            --primary-color: #ffb7b2; /* 柔和粉 */
+            --secondary-color: #ffdac1; /* 奶油橘 */
+            --bg-color: #fff9f5; /* 極淺的暖白 */
+            --text-color: #6d6d6d; /* 深灰，比純黑更柔和 */
+            --card-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Zen Maru Gothic', 'Varela Round', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            width: 100%;
+            max-width: 450px;
+            padding: 40px 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(255, 183, 178, 0.3);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #ff9a9e;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 30px;
+        }
+
+        .icon-header {
+            font-size: 60px;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 15px;
+            color: #888;
+        }
+
+        input[type="date"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--secondary-color);
+            border-radius: 15px;
+            font-size: 16px;
+            color: var(--text-color);
+            outline: none;
+            background: #fff;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input[type="date"]:focus {
+            border-color: var(--primary-color);
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(255, 183, 178, 0.4);
+            transition: all 0.2s;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #ff9e99;
+            transform: scale(1.02);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        /* 結果區域樣式 */
+        .result-container {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px dashed var(--secondary-color);
+            display: none; /* 初始隱藏 */
+            animation: fadeIn 0.5s ease;
+        }
+
+        .result-item {
+            background: #fff0f0;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .result-icon {
+            font-size: 24px;
+            margin-right: 15px;
+        }
+
+        .result-text {
+            text-align: right;
+        }
+
+        .result-label {
+            font-size: 12px;
+            color: #999;
+            display: block;
+        }
+
+        .result-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .human-age-highlight {
+            color: #ff6b6b;
+            font-size: 22px;
+        }
+
+        /* 動畫定義 */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 頁腳 */
+        .footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #ccc;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="icon-header">🐱</div>
+        <h1>貓咪年齡計算器</h1>
+        <p class="subtitle">換算貓主子在人類世界的年齡</p>
+
+        <div class="input-group">
+            <label for="birthdate">輸入貓咪的生日 🎂</label>
+            <input type="date" id="birthdate">
+        </div>
+
+        <button onclick="calculateAge()">開始計算 🐾</button>
+
+        <div id="resultSection" class="result-container">
+            
+            <div class="result-item">
+                <span class="result-icon">📅</span>
+                <div class="result-text">
+                    <span class="result-label">貓咪生日</span>
+                    <span class="result-value" id="displayDate">--</span>
+                </div>
+            </div>
+
+            <div class="result-item">
+                <span class="result-icon">🐈</span>
+                <div class="result-text">
+                    <span class="result-label">貓咪實際年齡</span>
+                    <span class="result-value" id="catActualAge">--</span>
+                </div>
+            </div>
+
+            <div class="result-item" style="background-color: #fff8e1;">
+                <span class="result-icon">👱</span>
+                <div class="result-text">
+                    <span class="result-label">等同人類年齡</span>
+                    <span class="result-value human-age-highlight" id="humanAge">--</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer">Based on standard cat age chart</div>
+    </div>
+
+    <script>
+        function calculateAge() {
+            const dateInput = document.getElementById('birthdate').value;
+            const resultSection = document.getElementById('resultSection');
+            
+            if (!dateInput) {
+                alert("請先輸入貓咪的生日喔！喵～ 🐱");
+                return;
+            }
+
+            const birthDate = new Date(dateInput);
+            const today = new Date();
+
+            if (birthDate > today) {
+                alert("貓咪還沒出生嗎？請輸入正確的日期 🕒");
+                return;
+            }
+
+            // 計算實際年齡 (年與月)
+            let years = today.getFullYear() - birthDate.getFullYear();
+            let months = today.getMonth() - birthDate.getMonth();
+
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+
+            // 顯示生日
+            document.getElementById('displayDate').innerText = dateInput;
+
+            // 顯示貓咪實際年齡
+            let ageString = "";
+            if (years > 0) {
+                ageString += `${years} 歲 `;
+            }
+            ageString += `${months} 個月`;
+            if (years === 0 && months === 0) {
+                ageString = "未滿 1 個月";
+            }
+            document.getElementById('catActualAge').innerText = ageString;
+
+            // 計算人類年齡
+            // 邏輯參考：第1年=15歲，第2年=+9(24歲)，之後每年+4歲
+            // 未滿1年則按比例計算
+            let humanAgeVal = 0;
+
+            if (years >= 2) {
+                humanAgeVal = 24 + ((years - 2) * 4);
+                // 加上月份的比例 (每年4歲 => 每個月約 0.33歲)
+                humanAgeVal += months * (4/12);
+            } else if (years === 1) {
+                humanAgeVal = 15 + (months * (9/12));
+            } else {
+                // 未滿1歲 (0-15歲之間)
+                // 這邊採用簡單線性，更精確的通常是：
+                // 1個月=1歲, 3個月=4歲, 6個月=10歲
+                if (months <= 1) humanAgeVal = 1;
+                else if (months <= 3) humanAgeVal = 4;
+                else if (months <= 6) humanAgeVal = 10;
+                else humanAgeVal = 10 + ((months-6) * (5/6)); // 剩下的6個月長5歲
+            }
+
+            // 取整數
+            humanAgeVal = Math.floor(humanAgeVal);
+
+            document.getElementById('humanAge').innerText = `約 ${humanAgeVal} 歲`;
+
+            // 顯示結果區域
+            resultSection.style.display = "block";
+        }
+    </script>
+</body>
+</html>
